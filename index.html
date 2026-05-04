@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Find Out Your Day of Birth</title>
+  <title>Find Your Day of Birth</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
   <style>
     :root {
@@ -24,20 +24,8 @@
       background-image:
         radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
         radial-gradient(ellipse at 80% 20%, rgba(181,84,26,0.08) 0%, transparent 55%),
-        repeating-linear-gradient(
-          0deg,
-          transparent,
-          transparent 59px,
-          rgba(255,255,255,0.025) 59px,
-          rgba(255,255,255,0.025) 60px
-        ),
-        repeating-linear-gradient(
-          90deg,
-          transparent,
-          transparent 59px,
-          rgba(255,255,255,0.025) 59px,
-          rgba(255,255,255,0.025) 60px
-        );
+        repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(255,255,255,0.025) 59px, rgba(255,255,255,0.025) 60px),
+        repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(255,255,255,0.025) 59px, rgba(255,255,255,0.025) 60px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -49,7 +37,7 @@
       background: var(--cream);
       border-radius: 2px;
       width: 100%;
-      max-width: 480px;
+      max-width: 500px;
       padding: 3.5rem 3rem 3rem;
       position: relative;
       box-shadow:
@@ -61,7 +49,7 @@
 
     @keyframes rise {
       from { opacity:0; transform: translateY(28px) scale(0.97); }
-      to   { opacity:1; transform: translateY(0)   scale(1);    }
+      to   { opacity:1; transform: translateY(0) scale(1); }
     }
 
     /* Corner ornaments */
@@ -72,7 +60,7 @@
       border-color: var(--gold);
       border-style: solid;
     }
-    .card::before { top: 14px; left: 14px;  border-width: 1.5px 0 0 1.5px; }
+    .card::before { top: 14px; left: 14px; border-width: 1.5px 0 0 1.5px; }
     .card::after  { bottom: 14px; right: 14px; border-width: 0 1.5px 1.5px 0; }
 
     .corner-tr, .corner-bl {
@@ -81,7 +69,7 @@
       border-color: var(--gold);
       border-style: solid;
     }
-    .corner-tr { top: 14px; right: 14px;  border-width: 1.5px 1.5px 0 0; }
+    .corner-tr { top: 14px; right: 14px; border-width: 1.5px 1.5px 0 0; }
     .corner-bl { bottom: 14px; left: 14px; border-width: 0 0 1.5px 1.5px; }
 
     .eyebrow {
@@ -100,11 +88,9 @@
       content: '';
       flex: 1;
       height: 1px;
-      background: linear-gradient(to right, transparent, var(--gold-light));
     }
-    .eyebrow::after {
-      background: linear-gradient(to left, transparent, var(--gold-light));
-    }
+    .eyebrow::before { background: linear-gradient(to right, transparent, var(--gold-light)); }
+    .eyebrow::after  { background: linear-gradient(to left,  transparent, var(--gold-light)); }
 
     h1 {
       font-family: 'Playfair Display', serif;
@@ -139,6 +125,8 @@
       transform: rotate(45deg);
     }
 
+    .field { margin-bottom: 1.6rem; }
+
     label {
       display: block;
       font-size: 0.7rem;
@@ -149,14 +137,10 @@
       margin-bottom: 0.55rem;
     }
 
-    .input-wrap {
-      position: relative;
-      margin-bottom: 1.8rem;
-    }
-
-    input[type="date"] {
+    input[type="text"],
+    input[type="number"] {
       width: 100%;
-      padding: 0.9rem 1rem 0.9rem 3rem;
+      padding: 0.9rem 1rem;
       font-family: 'DM Sans', sans-serif;
       font-size: 1rem;
       color: var(--ink);
@@ -165,22 +149,22 @@
       border-radius: 2px;
       outline: none;
       transition: border-color 0.25s, box-shadow 0.25s;
-      appearance: none;
       -webkit-appearance: none;
+      appearance: none;
     }
-    input[type="date"]:focus {
+    input[type="number"] { -moz-appearance: textfield; }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input::placeholder { color: #b0a898; }
+    input:focus {
       border-color: var(--gold);
       box-shadow: 0 0 0 3px rgba(201,168,76,0.15);
     }
 
-    .input-icon {
-      position: absolute;
-      left: 0.9rem;
-      top: 50%;
-      transform: translateY(-50%);
-      pointer-events: none;
-      color: var(--gold);
-      font-size: 1.1rem;
+    .date-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.4fr;
+      gap: 10px;
     }
 
     button {
@@ -200,7 +184,6 @@
       overflow: hidden;
       transition: background 0.3s, transform 0.15s;
     }
-
     button::before {
       content: '';
       position: absolute;
@@ -214,77 +197,118 @@
     button:active { transform: translateY(0); }
     button span { position: relative; z-index: 1; }
 
-    /* Result area */
+    /* Result */
     #result {
       margin-top: 1.8rem;
       display: none;
       animation: fadeIn 0.5s ease both;
     }
-
     @keyframes fadeIn {
       from { opacity:0; transform: translateY(10px); }
       to   { opacity:1; transform: translateY(0); }
     }
 
+    .greeting {
+      font-size: 0.82rem;
+      color: #777;
+      font-style: italic;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    .greeting strong {
+      color: var(--ink);
+      font-style: normal;
+      font-weight: 500;
+    }
+
     .result-box {
-      background: var(--ink);
       border-radius: 2px;
       padding: 1.6rem 1.5rem;
       text-align: center;
       position: relative;
       overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
     }
-    .result-box::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(181,84,26,0.08));
+
+    .day-icon-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+      background: rgba(255,255,255,0.45);
     }
+
+    .day-text { text-align: left; flex: 1; }
 
     .day-label {
-      font-size: 0.65rem;
+      font-size: 0.62rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 0.4rem;
-      position: relative;
+      margin-bottom: 0.2rem;
+      font-weight: 500;
     }
-
     .day-name {
       font-family: 'Playfair Display', serif;
-      font-size: 2.6rem;
+      font-size: 2.2rem;
       font-weight: 700;
-      color: #fff;
       line-height: 1;
-      position: relative;
+      margin-bottom: 0.2rem;
     }
-
-    .day-date {
-      font-size: 0.8rem;
-      color: rgba(255,255,255,0.45);
-      margin-top: 0.5rem;
+    .day-date-str {
+      font-size: 0.78rem;
       font-style: italic;
-      position: relative;
+      opacity: 0.7;
     }
 
     .fun-fact {
       margin-top: 1rem;
-      font-size: 0.78rem;
-      color: var(--mist);
-      opacity: 0.7;
+      padding: 0.9rem 1.1rem;
+      background: rgba(245,240,232,0.6);
+      border-left: 3px solid var(--gold);
+      font-size: 0.8rem;
+      color: #5a5040;
       font-style: italic;
-      position: relative;
+      line-height: 1.6;
     }
 
     .error-msg {
-      margin-top: 1rem;
       padding: 0.75rem 1rem;
       background: rgba(181,84,26,0.08);
       border-left: 3px solid var(--rust);
       font-size: 0.82rem;
       color: var(--rust);
-      border-radius: 0 2px 2px 0;
     }
+
+    /* Day color themes */
+    .day-sunday    { background: #FAEEDA; }
+    .day-monday    { background: #E6F1FB; }
+    .day-tuesday   { background: #FAECE7; }
+    .day-wednesday { background: #EEEDFE; }
+    .day-thursday  { background: #FFF8EC; }
+    .day-friday    { background: #FBEAF0; }
+    .day-saturday  { background: #EAF3DE; }
+
+    .name-sunday    { color: #633806; }
+    .name-monday    { color: #0C447C; }
+    .name-tuesday   { color: #4A1B0C; }
+    .name-wednesday { color: #26215C; }
+    .name-thursday  { color: #412402; }
+    .name-friday    { color: #4B1528; }
+    .name-saturday  { color: #173404; }
+
+    .sub-sunday    { color: #BA7517; }
+    .sub-monday    { color: #185FA5; }
+    .sub-tuesday   { color: #993C1D; }
+    .sub-wednesday { color: #534AB7; }
+    .sub-thursday  { color: #854F0B; }
+    .sub-friday    { color: #993556; }
+    .sub-saturday  { color: #3B6D11; }
   </style>
 </head>
 <body>
@@ -294,9 +318,8 @@
   <div class="corner-bl"></div>
 
   <div class="eyebrow">Discover</div>
-
-  <h1>Find Out Your<br><em>Day of Birth</em></h1>
-  <p class="subtitle">Enter your date of birth to reveal the day you came into the world</p>
+  <h1>Find Your<br><em>Day of Birth</em></h1>
+  <p class="subtitle">Enter your name and birth date to reveal the day you came into this world</p>
 
   <div class="divider">
     <div class="divider-line"></div>
@@ -304,69 +327,98 @@
     <div class="divider-line"></div>
   </div>
 
-  <label for="dob">Date of Birth</label>
-  <div class="input-wrap">
-    <span class="input-icon">✦</span>
-    <input type="date" id="dob" name="dob" max="" />
+  <div class="field">
+    <label for="uname">Your Name</label>
+    <input type="text" id="uname" placeholder="e.g. Alexander Caningham" maxlength="60" />
   </div>
 
-  <button onclick="findDay()">
-    <span>Find Out Your Day</span>
+  <div class="field">
+    <label>Date of Birth</label>
+    <div class="date-row">
+      <input type="number" id="dd" placeholder="DD" min="1" max="31" />
+      <input type="number" id="mm" placeholder="MM" min="1" max="12" />
+      <input type="number" id="yyyy" placeholder="YYYY" min="1" max="2099" />
+    </div>
+  </div>
+
+  <button onclick="reveal()">
+    <span>Reveal My Day</span>
   </button>
 
   <div id="result"></div>
 </div>
 
 <script>
-  // Set max date to today
-  document.getElementById('dob').max = new Date().toISOString().split('T')[0];
-
-  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-
-  const facts = {
-    Sunday:    "People born on Sunday are said to be warm-hearted, generous, and full of creative energy ☀️",
-    Monday:    "Monday-born souls are often intuitive, imaginative, and deeply in tune with their emotions 🌙",
-    Tuesday:   "Those born on Tuesday are known for their courage, determination, and competitive spirit 🔥",
-    Wednesday: "Wednesday's children are said to be communicative, witty, and endlessly curious 💬",
-    Thursday:  "Born on Thursday? You're in royal company — known for optimism and leadership 👑",
-    Friday:    "Friday-born people are often charming, artistic, and naturally magnetic ✨",
-    Saturday:  "Saturday-born souls are known for their discipline, resilience, and quiet wisdom 🌿",
+  const DAYS    = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const MONTHS  = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const ICONS   = { Sunday:'☀', Monday:'🌙', Tuesday:'★', Wednesday:'💬', Thursday:'♛', Friday:'✦', Saturday:'◈' };
+  const FACTS   = {
+    Sunday:    "Warm-hearted, generous, and bursting with creative energy — the sun shines through you.",
+    Monday:    "Intuitive and imaginative, deeply in tune with emotions and the rhythm of people around you.",
+    Tuesday:   "Courageous, driven, and fiercely determined — you face every challenge head-on.",
+    Wednesday: "Witty, communicative, and endlessly curious — words and ideas are your natural playground.",
+    Thursday:  "Optimistic and a natural-born leader — Thursday-born souls carry an air of quiet royalty.",
+    Friday:    "Charming, artistic, and naturally magnetic — people are drawn to your warmth effortlessly.",
+    Saturday:  "Disciplined, resilient, and quietly wise — your strength ages like fine gold.",
   };
 
-  function findDay() {
-    const input = document.getElementById('dob').value;
-    const resultDiv = document.getElementById('result');
+  function reveal() {
+    const name = (document.getElementById('uname').value || '').trim();
+    const dd   = parseInt(document.getElementById('dd').value);
+    const mm   = parseInt(document.getElementById('mm').value);
+    const yyyy = parseInt(document.getElementById('yyyy').value);
+    const out  = document.getElementById('result');
 
-    if (!input) {
-      resultDiv.style.display = 'block';
-      resultDiv.innerHTML = `<div class="error-msg">Please select a date of birth to continue.</div>`;
+    if (!name) {
+      show(out, `<div class="error-msg">Please enter your name to continue.</div>`);
+      return;
+    }
+    if (!dd || !mm || !yyyy || dd < 1 || dd > 31 || mm < 1 || mm > 12 || yyyy < 1 || yyyy > 2099) {
+      show(out, `<div class="error-msg">Please enter a valid date (DD / MM / YYYY).</div>`);
+      return;
+    }
+    const d = new Date(yyyy, mm - 1, dd);
+    if (d.getFullYear() !== yyyy || d.getMonth() !== mm - 1 || d.getDate() !== dd) {
+      show(out, `<div class="error-msg">That date doesn't seem to exist — please check and try again.</div>`);
+      return;
+    }
+    if (d > new Date()) {
+      show(out, `<div class="error-msg">Future date detected! Please enter a past date.</div>`);
       return;
     }
 
-    const [year, month, day] = input.split('-').map(Number);
-    const date = new Date(year, month - 1, day);
-    const dayName = days[date.getDay()];
-    const formatted = `${day} ${months[month-1]} ${year}`;
+    const dayName  = DAYS[d.getDay()];
+    const dayKey   = dayName.toLowerCase();
+    const formatted = `${dd} ${MONTHS[mm - 1]} ${yyyy}`;
 
-    resultDiv.style.display = 'none';
-    void resultDiv.offsetWidth; // trigger reflow for re-animation
-
-    resultDiv.style.display = 'block';
-    resultDiv.innerHTML = `
-      <div class="result-box">
-        <div class="day-label">You were born on a</div>
-        <div class="day-name">${dayName}</div>
-        <div class="day-date">${formatted}</div>
-        <div class="fun-fact">${facts[dayName]}</div>
+    show(out, `
+      <p class="greeting">Hello, <strong>${escHtml(name)}</strong> — here is what we found for you:</p>
+      <div class="result-box day-${dayKey}">
+        <div class="day-icon-circle">
+          <span style="font-size:22px">${ICONS[dayName]}</span>
+        </div>
+        <div class="day-text">
+          <div class="day-label sub-${dayKey}">You were born on a</div>
+          <div class="day-name name-${dayKey}">${dayName}</div>
+          <div class="day-date-str sub-${dayKey}">${formatted}</div>
+        </div>
       </div>
-    `;
+      <div class="fun-fact">${FACTS[dayName]}</div>
+    `);
   }
 
-  // Allow Enter key
-  document.getElementById('dob').addEventListener('keydown', e => {
-    if (e.key === 'Enter') findDay();
-  });
+  function show(el, html) {
+    el.style.display = 'none';
+    void el.offsetWidth;
+    el.style.display = 'block';
+    el.innerHTML = html;
+  }
+
+  function escHtml(str) {
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Enter') reveal(); });
 </script>
 
 </body>
